@@ -1,0 +1,7 @@
+title: "Renumber\nMarks"
+tooltip: |
+  Click equipment in numbering order. Press Esc to preview.
+  Edit the prefix and starting number, then apply to Identity Mark.
+  Only the custom instance text parameter is changed.
+context: doc-project
+min_revit_version: 2026

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick Marks · Revit 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f8;color:#183349;font:16px/1.5 "Segoe UI","Open Sans",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:6vh 26px;display:grid;grid-template-columns:minmax(310px,1fr) minmax(480px,586px);gap:5%;align-items:start}
+h1,h2,h3,p{margin:0}
+h1{font-size:40px;line-height:1.2;letter-spacing:-1.4px;margin-bottom:22px}
+h2{font-size:19px;margin-bottom:6px}
+article p,ol{font-size:15px}
+ol{margin:0 0 26px;padding:0 0 0 21px}
+li{padding-left:3px;margin:0 0 7px}
+li::marker{font-weight:bold;color:#006f73}
+code{background:#e2ebef;border-radius:4px;padding:2px 5px;font-size:14px;overflow-wrap:anywhere}
+.eyebrow{color:#00696c;font-size:12px;letter-spacing:1.6px;font-weight:bold;margin-bottom:9px}
+.note{color:#52697b;font-size:14px;padding-top:12px;border-top:1px solid #cddae3}
+section{border:1px solid #d5dfe6;box-shadow:0 16px 38px #193f5610;background:white;border-radius:12px;padding:22px 24px 19px;font-size:14px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:19px}
+h3{font-size:21px;line-height:1.35;letter-spacing:-.4px}
+small,footer{font-size:13px;color:#52697b}
+form{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:20px}
+label{font-size:13px;font-weight:600;min-width:0}
+input{font:16px "Segoe UI","Open Sans",sans-serif;color:#183349;border:1px solid #a6b9c7;border-radius:5px;height:38px;width:100%;margin-top:6px;padding:0 10px}
+input:focus{outline:2px solid #007d80;outline-offset:-2px}
+.table{overflow:hidden;border:1px solid #d8e1e8;border-radius:6px}
+.row{display:grid;grid-template-columns:7% 21% 31% 6% minmax(0,1fr);padding:0 13px;height:38px;align-items:center;border-top:1px solid #e6edf1}
+.row span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row span:last-child{color:#00676b;font-weight:600}
+.row span:nth-child(-n+4){color:#52697b}
+.row span:nth-child(2){font-size:13px}
+.head,.head span:nth-child(2){font-size:12px;font-weight:600}
+.head{background:#f1f5f8;border-top:none}
+footer{display:flex;justify-content:space-between;align-items:center;margin-top:19px;gap:6px}
+button{background:white;border:1px solid #c5d1d9;border-radius:5px;height:36px;font:600 14px "Segoe UI","Open Sans",sans-serif;color:#294456;cursor:pointer;padding:0 15px}
+button:hover{background:#edf4f5}
+#status{color:#00676b;font-weight:600}
+aside>p:last-child{font-size:13px;color:#52697b;margin:12px 2px}
+@media(max-width:910px){main{display:block;max-width:625px;padding:28px 15px}aside{margin-top:36px}}
+@media(max-width:505px){section{padding:16px 10px}header{gap:4px}h3{font-size:18px}.row{padding:0 7px;grid-template-columns:9% 24% 26% 7% minmax(0,1fr);font-size:12px}.head,.head span:nth-child(2){font-size:10px}.row span:nth-child(2){font-size:11px}button{font-size:12px;padding:0 7px}}
+@media print{main{padding:0;gap:20px;display:grid;grid-template-columns:40% 57%}section{box-shadow:none}aside{margin-top:0}button{display:none}}
+</style>
+<main>
+<article>
+<p class="eyebrow">PYREVIT &nbsp; / &nbsp; REVIT 2026</p>
+<h1>Quick Marks</h1>
+<h2>Install once</h2>
+<ol>
+<li>Use a Revit 2026 compatible pyRevit installation with its IronPython engine.</li>
+<li>Extract the ZIP. Copy <code>QuickMarks.extension</code> into <code>%APPDATA%&#92;pyRevit&#92;Extensions</code>.</li>
+<li>Click <b>pyRevit → Reload</b>. If Quick Marks is missing, add the parent <b>Extensions</b> folder under <b>pyRevit → Settings → Custom Extension Directories</b> and reload.</li>
+</ol>
+<h2>Number your heaters</h2>
+<ol>
+<li>Open <b>Quick Marks → Numbering → Renumber Marks</b> and click each heater in order. Repeat picks count once.</li>
+<li>Press <b>Esc</b> to preview. Check the marks and edit the prefix or starting number. Include the final hyphen in the prefix.</li>
+<li>Choose <b>Apply marks</b>. Cancel leaves the model untouched. One Revit Undo reverses the batch.</li>
+</ol>
+<p class="note"><b>First check</b> &nbsp; In a project copy, pick two heaters and verify that their custom instance text field <b>Identity Mark</b> and existing tags both update. Undo and confirm the original marks return. The command leaves built-in Mark alone and does not place tags or check for duplicate values elsewhere in the model.</p>
+</article>
+<aside>
+<p class="eyebrow">INTERACTIVE EXAMPLE</p>
+<section>
+<header>
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+<path fill="#00777b" d="M2 7H29L39 20 29 33H2Z"/>
+<path stroke="white" stroke-width="2.6" d="M13 12L10 28M21 12L18 28M7 17H24M7 23H24"/>
+<circle cx="30" cy="20" r="2" fill="#abf3df"/></svg>
+<div><h3>Renumber Identity Mark</h3><small>6 elements in pick order</small></div>
+</header>
+<form onsubmit="return false">
+<label>Prefix<input id="prefix" value="UH-TI-" autocomplete="off"></label>
+<label>Start at<input id="start" value="1" inputmode="numeric" autocomplete="off"></label>
+</form>
+<div class="table">
+<div class="row head"><span>#</span><span>Element ID</span><span>Current mark</span><span></span><span>New mark</span></div>
+<div id="preview"></div>
+</div>
+<footer><span aria-live="polite" id="status"></span><button type="button" id="reset">Reset example</button></footer>
+</section>
+<p>Try typing <b>01</b> in Start at. This offline example uses sample IDs and blank marks. It cannot change your Revit model. In Revit, the preview includes <b>Cancel</b> and <b>Apply marks</b>.</p>
+</aside>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+function refresh(){
+ const value=byId('start').value.trim(),ok=/^[0-9]+$/.test(value);
+ byId('status').textContent=ok?'6 marks will change':'Start at must contain digits only.';
+ byId('status').style.color=ok?'#00676b':'#ad2525';
+ const view=byId('preview');
+ view.replaceChildren();
+ [180341,180355,180348,180397,180380,180411].forEach((id,i)=>{
+  const mark=ok?byId('prefix').value+String(BigInt(value)+BigInt(i)).padStart(value.length,'0'):'—';
+  const row=document.createElement('div');row.className='row';
+  [i+1,id,'—','→',mark].forEach(text=>{
+    const cell=document.createElement('span');cell.textContent=text;cell.title=text;row.append(cell)
+  });
+  view.append(row);
+ });
+}
+document.querySelector('form').addEventListener('input',refresh);
+byId('reset').onclick=()=>{document.querySelector('form').reset();refresh()};
+refresh();
+</script>
+</html>

@@ -1,0 +1,165 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Quick Marks" Width="588" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="White" Foreground="#183349" FontFamily="Segoe UI"
+        FontSize="14" UseLayoutRounding="True" ShowInTaskbar="False">
+    <Window.Resources>
+        <Style x:Key="LabelText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="9,0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#183349"/>
+            <Setter Property="BorderBrush" Value="#A6B9C7"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Frame" CornerRadius="5" BorderThickness="1"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="False"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="#007D80"/>
+                                <Setter TargetName="Frame" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="17,0"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="#294456"/>
+            <Setter Property="BorderBrush" Value="#C5D1D9"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Face" CornerRadius="5" BorderThickness="1"
+                                Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}"
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Face" Property="BorderBrush" Value="#083950"/>
+                                <Setter TargetName="Face" Property="Opacity" Value="0.86"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Face" Property="Opacity" Value="0.72"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Face" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Cell" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+    </Window.Resources>
+    <StackPanel Margin="24,19,24,21">
+        <DockPanel Margin="0,0,0,19">
+            <Viewbox DockPanel.Dock="Left" Width="38" Height="38" Margin="0,0,12,0">
+                <Canvas Width="40" Height="40">
+                    <Path Fill="#00777B" Data="M2,7 L29,7 L39,20 L29,33 L2,33 Z"/>
+                    <Path Stroke="White" StrokeThickness="2.6" Data="M13,12 L10,28 M21,12 L18,28 M7,17 L24,17 M7,23 L24,23"/>
+                    <Ellipse Width="4" Height="4" Canvas.Left="28" Canvas.Top="18" Fill="#ABF3DF"/>
+                </Canvas>
+            </Viewbox>
+            <StackPanel>
+                <TextBlock FontWeight="SemiBold" FontSize="21" Text="Renumber Identity Mark"/>
+                <TextBlock x:Name="pick_count" FontSize="13" Foreground="#52697B" Margin="0,2,0,0"/>
+            </StackPanel>
+        </DockPanel>
+        <Grid Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Style="{StaticResource LabelText}" Text="Prefix"/>
+                <TextBox x:Name="prefix_box" TabIndex="1" Text="UH-TI-" AutomationProperties.Name="Prefix"
+                         ToolTip="Include the separator, for example UH-TI-"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Style="{StaticResource LabelText}" Text="Start at"/>
+                <TextBox x:Name="start_box" TabIndex="2" Text="1" AutomationProperties.Name="Start at"
+                         ToolTip="Enter 01 to keep a leading zero."/>
+            </StackPanel>
+        </Grid>
+        <Border CornerRadius="6" BorderThickness="1" BorderBrush="#D8E1E8">
+            <DockPanel>
+                <Border DockPanel.Dock="Top" Background="#F1F5F8" CornerRadius="5,5,0,0" Padding="13,9,13,9">
+                    <Grid TextElement.Foreground="#465E70" TextElement.FontSize="12" TextElement.FontWeight="SemiBold">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="36"/>
+                            <ColumnDefinition Width="102"/>
+                            <ColumnDefinition Width="155"/>
+                            <ColumnDefinition Width="28"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="#"/>
+                        <TextBlock Grid.Column="1" Text="Element ID"/>
+                        <TextBlock Grid.Column="2" Text="Current mark"/>
+                        <TextBlock Grid.Column="4" Text="New mark" Foreground="#00676B"/>
+                    </Grid>
+                </Border>
+                <ScrollViewer x:Name="preview_scroll" MaxHeight="266" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                    <ItemsControl x:Name="preview_rows" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Height="38" Padding="13,0" BorderBrush="#E6EDF1" BorderThickness="0,1,0,0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="36"/>
+                                            <ColumnDefinition Width="102"/>
+                                            <ColumnDefinition Width="155"/>
+                                            <ColumnDefinition Width="28"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource Cell}" Text="{Binding [0]}" Foreground="#64798B"/>
+                                        <TextBlock Grid.Column="1" Style="{StaticResource Cell}" FontSize="13"
+                                                   Text="{Binding [1]}" ToolTip="{Binding [1]}"/>
+                                        <TextBlock Grid.Column="2" Style="{StaticResource Cell}" Text="{Binding [2]}"
+                                                   Foreground="#51677B" ToolTip="{Binding [2]}"/>
+                                        <TextBlock Grid.Column="3" Style="{StaticResource Cell}" Foreground="#7991A1"
+                                                   FontFamily="Segoe UI Symbol" Text="&#x2192;"/>
+                                        <TextBlock Grid.Column="4" Style="{StaticResource Cell}" Text="{Binding [3]}"
+                                                   Foreground="#00676B" FontWeight="SemiBold" ToolTip="{Binding [3]}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+        <DockPanel Margin="0,20,0,0" LastChildFill="False">
+            <TextBlock x:Name="status_text" Width="258" TextWrapping="Wrap" FontSize="13"
+                       Foreground="#52697B" VerticalAlignment="Center"/>
+            <Button x:Name="apply_button" DockPanel.Dock="Right" Content="Apply marks" IsDefault="True"
+                    Background="#006F73" BorderBrush="#006F73" Foreground="White" TabIndex="4"/>
+            <Button DockPanel.Dock="Right" Margin="0,0,10,0" Content="Cancel" IsCancel="True" TabIndex="3"/>
+        </DockPanel>
+    </StackPanel>
+</Window>
